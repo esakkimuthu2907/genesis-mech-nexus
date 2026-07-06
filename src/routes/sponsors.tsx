@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
-import { SiteFooter } from "./index";
+import { FooterBanner } from "@/components/site/FooterBanner";
+
 
 export const Route = createFileRoute("/sponsors")({
   head: () => ({
@@ -26,7 +27,7 @@ const tiers = [
 function SponsorsPage() {
   return (
     <SiteLayout>
-      <PageHeader eyebrow="THANK YOU FOR SUPPORTING INNOVATION" title="OUR SPONSORS" subtitle="Global engineering leaders powering the future with us." />
+      <PageHeader eyebrow="HOME / SPONSORS" title="OUR SPONSORS" subtitle="THANK YOU FOR SUPPORTING INNOVATION" />
       <section className="max-w-4xl mx-auto px-6 pb-16 space-y-8">
         {tiers.map((t) => (
           <div key={t.tier}>
@@ -47,7 +48,7 @@ function SponsorsPage() {
           <a href="mailto:sponsors@mechsymposium.in" className="mt-4 inline-block rounded-full px-6 py-3 font-bold tracking-widest text-primary-foreground glow-orange" style={{ background: "var(--gradient-orange)" }}>PARTNER WITH US</a>
         </div>
       </section>
-      <SiteFooter />
+      <FooterBanner />
     </SiteLayout>
   );
 }
