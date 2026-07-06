@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
-import { SiteFooter } from "./index";
+import { FooterBanner } from "@/components/site/FooterBanner";
 import robot from "@/assets/bg-robot.jpg";
+
 
 export const Route = createFileRoute("/participants")({
   head: () => ({
@@ -27,7 +28,7 @@ const stats = [
 function ParticipantsPage() {
   return (
     <SiteLayout>
-      <PageHeader eyebrow="PARTICIPANTS" title="BE PART OF SOMETHING BIGGER" subtitle="Join thousands of engineers across the country." />
+      <PageHeader eyebrow="HOME / PARTICIPANTS" title="PARTICIPANTS" subtitle="BE PART OF SOMETHING BIGGER" />
       <section className="max-w-6xl mx-auto px-6 pb-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {stats.map((s) => (
@@ -50,7 +51,7 @@ function ParticipantsPage() {
           </div>
         </div>
       </section>
-      <SiteFooter />
+      <FooterBanner />
     </SiteLayout>
   );
 }

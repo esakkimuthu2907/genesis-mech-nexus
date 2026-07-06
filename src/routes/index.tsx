@@ -6,10 +6,12 @@ import {
 } from "lucide-react";
 import { SiteLayout } from "@/components/site/Layout";
 import { Countdown } from "@/components/site/Countdown";
+import { FooterBanner } from "@/components/site/FooterBanner";
 import hero from "@/assets/hero-engine.jpg";
 import gears from "@/assets/bg-gears.jpg";
 import robot from "@/assets/bg-robot.jpg";
 import turbine from "@/assets/bg-turbine.jpg";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -254,22 +256,10 @@ function Home() {
         </div>
       </section>
 
-      <SiteFooter />
+      <FooterBanner />
     </SiteLayout>
   );
 }
 
-export function SiteFooter() {
-  return (
-    <footer className="mt-10 border-t border-primary/20 px-6 py-14">
-      <div className="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-center text-center">
-        <div className="md:text-left">
-          <div className="font-display text-xl text-gradient-neon">MECH SYMPOSIUM 2026</div>
-          <p className="mt-2 text-xs tracking-widest text-muted-foreground">INNOVATE · DESIGN · INSPIRE</p>
-        </div>
-        <div className="text-sm text-muted-foreground">THANK YOU FOR VISITING</div>
-        <div className="md:text-right text-xs text-muted-foreground">© 2026 Mech Symposium · All Rights Reserved</div>
-      </div>
-    </footer>
-  );
-}
+export { FooterBanner as SiteFooter } from "@/components/site/FooterBanner";
+
