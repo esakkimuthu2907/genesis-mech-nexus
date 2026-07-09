@@ -13,7 +13,6 @@ import { Route as TeamRouteImport } from './routes/team'
 import { Route as SponsorsRouteImport } from './routes/sponsors'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as RegisterRouteImport } from './routes/register'
-import { Route as ParticipantsRouteImport } from './routes/participants'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -38,11 +37,6 @@ const ScheduleRoute = ScheduleRouteImport.update({
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParticipantsRoute = ParticipantsRouteImport.update({
-  id: '/participants',
-  path: '/participants',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GalleryRoute = GalleryRouteImport.update({
@@ -77,7 +71,6 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
-  '/participants': typeof ParticipantsRoute
   '/register': typeof RegisterRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
@@ -89,7 +82,6 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
-  '/participants': typeof ParticipantsRoute
   '/register': typeof RegisterRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
@@ -102,7 +94,6 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/gallery': typeof GalleryRoute
-  '/participants': typeof ParticipantsRoute
   '/register': typeof RegisterRoute
   '/schedule': typeof ScheduleRoute
   '/sponsors': typeof SponsorsRoute
@@ -116,7 +107,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
-    | '/participants'
     | '/register'
     | '/schedule'
     | '/sponsors'
@@ -128,7 +118,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
-    | '/participants'
     | '/register'
     | '/schedule'
     | '/sponsors'
@@ -140,7 +129,6 @@ export interface FileRouteTypes {
     | '/contact'
     | '/events'
     | '/gallery'
-    | '/participants'
     | '/register'
     | '/schedule'
     | '/sponsors'
@@ -153,7 +141,6 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   GalleryRoute: typeof GalleryRoute
-  ParticipantsRoute: typeof ParticipantsRoute
   RegisterRoute: typeof RegisterRoute
   ScheduleRoute: typeof ScheduleRoute
   SponsorsRoute: typeof SponsorsRoute
@@ -188,13 +175,6 @@ declare module '@tanstack/react-router' {
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/participants': {
-      id: '/participants'
-      path: '/participants'
-      fullPath: '/participants'
-      preLoaderRoute: typeof ParticipantsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/gallery': {
@@ -241,7 +221,6 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   GalleryRoute: GalleryRoute,
-  ParticipantsRoute: ParticipantsRoute,
   RegisterRoute: RegisterRoute,
   ScheduleRoute: ScheduleRoute,
   SponsorsRoute: SponsorsRoute,

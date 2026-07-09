@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
-import { FooterBanner } from "@/components/site/FooterBanner";
+import { SiteFooter } from "./index";
 import { useState } from "react";
 import gears from "@/assets/bg-gears.jpg";
 import robot from "@/assets/bg-robot.jpg";
@@ -12,38 +12,40 @@ import { X } from "lucide-react";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery — Mech Symposium 2026" },
-      { name: "description", content: "Moments of innovation — photos from Mech Symposium." },
-      { property: "og:title", content: "Gallery — Mech Symposium 2026" },
+      { title: "Gallery — Mechnovate 2026" },
+      { name: "description", content: "Photos and highlights from Mechnovate — workshops, events and behind the scenes." },
+      { property: "og:title", content: "Gallery — Mechnovate 2026" },
       { property: "og:description", content: "A visual journey through past editions." },
     ],
   }),
   component: GalleryPage,
 });
 
-const cats = ["HIGHLIGHTS", "EVENTS", "WORKSHOPS", "CAMPUS"] as const;
+const cats = ["ALL", "EVENTS", "WORKSHOPS", "MEMORIES"] as const;
 const items = [
-  { c: "HIGHLIGHTS", img: turbine }, { c: "EVENTS", img: robot }, { c: "WORKSHOPS", img: gears },
-  { c: "HIGHLIGHTS", img: hero }, { c: "CAMPUS", img: turbine }, { c: "EVENTS", img: robot },
-  { c: "WORKSHOPS", img: gears }, { c: "CAMPUS", img: hero }, { c: "HIGHLIGHTS", img: turbine },
+  { c: "EVENTS", img: turbine }, { c: "WORKSHOPS", img: robot },
+  { c: "MEMORIES", img: gears }, { c: "EVENTS", img: hero },
+  { c: "WORKSHOPS", img: turbine }, { c: "MEMORIES", img: robot },
+  { c: "EVENTS", img: gears }, { c: "MEMORIES", img: hero },
+  { c: "WORKSHOPS", img: turbine },
 ];
 
 function GalleryPage() {
-  const [cat, setCat] = useState<(typeof cats)[number]>("HIGHLIGHTS");
+  const [cat, setCat] = useState<(typeof cats)[number]>("ALL");
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const filtered = items.filter((i) => i.c === cat);
+  const filtered = cat === "ALL" ? items : items.filter((i) => i.c === cat);
 
   return (
     <SiteLayout>
-      <PageHeader eyebrow="HOME / GALLERY" title="GALLERY" subtitle="MOMENTS OF INNOVATION" />
+      <PageHeader eyebrow="GALLERY" title="MOMENTS THAT MATTER" subtitle="Highlights from past editions." />
       <section className="max-w-6xl mx-auto px-6 pb-16">
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           {cats.map((c) => (
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] transition-all ${
-                cat === c ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10 text-muted-foreground"
+              className={`px-4 py-2 rounded-full text-xs font-bold tracking-widest transition-all ${
+                cat === c ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10"
               }`}
               style={cat === c ? { background: "var(--gradient-orange)" } : undefined}
             >
@@ -56,17 +58,13 @@ function GalleryPage() {
             <button
               key={i}
               onClick={() => setLightbox(it.img)}
-              className="group relative overflow-hidden rounded-xl glass neon-border"
+              className="group relative overflow-hidden rounded-xl glass"
             >
               <img src={it.img} alt="" className="h-56 w-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <span className="absolute bottom-3 left-3 text-[10px] tracking-[0.3em] glass px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">{it.c}</span>
             </button>
           ))}
-        </div>
-        <div className="mt-12 text-center">
-          <button className="rounded-full px-8 py-3 text-xs font-bold tracking-[0.3em] text-primary-foreground glow-orange" style={{ background: "var(--gradient-orange)" }}>
-            VIEW ALL PHOTOS
-          </button>
         </div>
       </section>
 
@@ -77,7 +75,7 @@ function GalleryPage() {
         </div>
       )}
 
-      <FooterBanner />
+      <SiteFooter />
     </SiteLayout>
   );
 }
