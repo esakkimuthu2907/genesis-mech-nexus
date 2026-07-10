@@ -2,12 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { AnimatedPiston } from "@/components/site/AnimatedPiston";
 import { motion } from "framer-motion";
 import { useState } from "react";
 import gears from "@/assets/bg-gears.jpg";
 import robot from "@/assets/bg-robot.jpg";
 import turbine from "@/assets/bg-turbine.jpg";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Cog, Flame, Zap } from "lucide-react";
+
 
 export const Route = createFileRoute("/events")({
   head: () => ({
