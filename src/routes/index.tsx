@@ -49,7 +49,7 @@ function Home() {
   return (
     <SiteLayout>
       {/* HERO */}
-      <section className="relative min-h-screen overflow-hidden bg-blueprint">
+      <section className="relative min-h-screen overflow-hidden">
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         <img
           src={hero}

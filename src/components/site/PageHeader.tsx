@@ -13,7 +13,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden bg-blueprint">
+    <section className="relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: "var(--gradient-hero)" }} />
       <div className="relative max-w-6xl mx-auto px-6 pt-24 pb-16 lg:pt-28 lg:pb-20 text-center">
