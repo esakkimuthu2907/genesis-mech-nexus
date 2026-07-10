@@ -42,7 +42,65 @@ function EventsPage() {
   return (
     <SiteLayout>
       <PageHeader eyebrow="HOME / EVENTS" title="EVENTS" subtitle="EXPLORE. COMPETE. EXCEL." />
+
+      {/* MECHANICAL SHOWCASE — animated piston + exploded-view stats */}
+      <section className="max-w-6xl mx-auto px-6 pb-14">
+        <div className="grid md:grid-cols-[320px_1fr] gap-8 items-center glass neon-border rounded-2xl p-6 md:p-10 overflow-hidden relative">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="relative flex justify-center"
+          >
+            <AnimatedPiston className="h-[280px] w-auto drop-glow-pink" />
+            {/* orbiting spec ticks */}
+            <motion.div
+              className="absolute inset-0 pointer-events-none"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+            >
+              <span className="absolute left-1/2 -top-2 h-2 w-2 -translate-x-1/2 rounded-full bg-neon-orange shadow-[0_0_10px_var(--neon-orange)]" />
+              <span className="absolute -left-2 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-neon-orange/70" />
+              <span className="absolute right-0 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-neon-orange/70" />
+            </motion.div>
+          </motion.div>
+
+          <div>
+            <div className="text-[11px] tracking-[0.4em] text-neon-orange">FOUR-STROKE / EXPLODED VIEW</div>
+            <h2 className="mt-2 font-display text-3xl md:text-4xl font-black">
+              <span className="text-gradient-orange">ENGINEERED FOR IMPACT</span>
+            </h2>
+            <p className="mt-3 text-sm md:text-base text-muted-foreground max-w-xl">
+              From combustion cycles to robotic actuators — every event is a working machine.
+              Watch the piston fire, the crank spin, the sparks ignite. Then build your own.
+            </p>
+            <div className="mt-6 grid grid-cols-3 gap-3">
+              {[
+                { i: Flame, l: "IGNITION", v: "10+ Events" },
+                { i: Cog, l: "TRANSMISSION", v: "3 Workshops" },
+                { i: Zap, l: "OUTPUT", v: "₹1L Prizes" },
+              ].map((s, i) => (
+                <motion.div
+                  key={s.l}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.1 + i * 0.08 }}
+                  className="glass rounded-lg p-3 text-center"
+                >
+                  <s.i className="mx-auto h-5 w-5 text-neon-orange" />
+                  <div className="mt-2 text-[9px] tracking-[0.3em] text-muted-foreground">{s.l}</div>
+                  <div className="text-sm font-display">{s.v}</div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="max-w-6xl mx-auto px-6 pb-16">
+
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {cats.map((c) => (
             <button
