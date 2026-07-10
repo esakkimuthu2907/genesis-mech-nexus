@@ -11,7 +11,7 @@ import blueprint from "@/assets/mech-blueprint.jpg";
 export function MechBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-0 overflow-hidden">
-      {/* Solid deep base */}
+      {/* Solid deep base — no grid, no blueprint */}
       <div
         className="absolute inset-0"
         style={{
@@ -20,14 +20,7 @@ export function MechBackdrop() {
         }}
       />
 
-      {/* Subtle blueprint texture */}
-      <div
-        className="absolute inset-0 opacity-[0.06] mix-blend-screen"
-        style={{ backgroundImage: `url(${blueprint})`, backgroundSize: "700px 700px", backgroundRepeat: "repeat" }}
-      />
 
-      {/* Faint grid */}
-      <div className="absolute inset-0 bg-blueprint opacity-25" />
 
       {/* GEAR TRANSMISSION — top-left cluster */}
       <img
