@@ -119,12 +119,14 @@ function EventsPage() {
           {filtered.map((e, i) => (
             <motion.div
               key={e.t}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 30, rotateX: -8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              whileHover={{ y: -6, transition: { duration: 0.2 } }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.04 }}
+              transition={{ delay: i * 0.06, type: "spring", stiffness: 120, damping: 14 }}
               className="group glass rounded-xl overflow-hidden hover:neon-border transition-all"
             >
+
               <div className="relative h-44 overflow-hidden">
                 <img src={e.img} alt={e.t} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
