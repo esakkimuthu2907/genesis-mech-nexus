@@ -1,6 +1,6 @@
 import gearChrome from "@/assets/gear-chrome.png";
 import gearDark from "@/assets/gear-dark.png";
-import blueprint from "@/assets/mech-blueprint.jpg";
+
 
 /**
  * Site-wide decorative mechanical backdrop.
