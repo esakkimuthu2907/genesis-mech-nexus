@@ -53,43 +53,40 @@
   --card-foreground: oklch(0.98 0.005 250);
   --popover: oklch(0.15 0.025 260);
   --popover-foreground: oklch(0.98 0.005 250);
-  --primary: oklch(0.65 0.27 15);
-  --primary-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.72 0.22 45);
+  --primary-foreground: oklch(0.12 0.02 260);
   --secondary: oklch(0.22 0.03 260);
   --secondary-foreground: oklch(0.98 0.005 250);
   --muted: oklch(0.2 0.02 260);
-  --muted-foreground: oklch(0.72 0.02 260);
-  --accent: oklch(0.7 0.28 340);
+  --muted-foreground: oklch(0.75 0.02 260);
+  --accent: oklch(0.68 0.24 30);
   --accent-foreground: oklch(0.1 0.02 260);
   --destructive: oklch(0.65 0.24 25);
   --destructive-foreground: oklch(0.98 0.005 250);
-  --border: oklch(0.65 0.27 15 / 0.35);
+  --border: oklch(0.68 0.22 40 / 0.35);
   --input: oklch(0.22 0.03 260);
-  --ring: oklch(0.65 0.27 15);
+  --ring: oklch(0.72 0.22 45);
 
-  --neon-orange: oklch(0.75 0.22 50);
-  --neon-blue: oklch(0.72 0.18 240);
-  --neon-pink: oklch(0.7 0.28 340);
-  --neon-green: oklch(0.78 0.22 150);
+  --neon-orange: oklch(0.78 0.22 55);
   --neon-red: oklch(0.65 0.26 25);
+  --neon-amber: oklch(0.82 0.18 75);
+  --neon-blue: oklch(0.72 0.18 240);
+  --neon-green: oklch(0.78 0.22 150);
 
   --sidebar: oklch(0.10 0.02 260 / 0.9);
   --sidebar-foreground: oklch(0.95 0.01 250);
-  --sidebar-primary: oklch(0.65 0.27 15);
-  --sidebar-primary-foreground: oklch(0.98 0.005 250);
+  --sidebar-primary: oklch(0.72 0.22 45);
+  --sidebar-primary-foreground: oklch(0.12 0.02 260);
   --sidebar-accent: oklch(0.2 0.03 260);
   --sidebar-accent-foreground: oklch(0.98 0.005 250);
-  --sidebar-border: oklch(0.65 0.27 15 / 0.3);
-  --sidebar-ring: oklch(0.65 0.27 15);
+  --sidebar-border: oklch(0.68 0.22 40 / 0.3);
+  --sidebar-ring: oklch(0.72 0.22 45);
 
-  --gradient-hero: radial-gradient(1200px 600px at 20% 10%, oklch(0.65 0.27 15 / 0.28), transparent 60%),
-    radial-gradient(900px 500px at 80% 30%, oklch(0.7 0.28 340 / 0.22), transparent 60%),
-    radial-gradient(700px 500px at 60% 90%, oklch(0.72 0.18 240 / 0.15), transparent 60%);
-  --gradient-orange: linear-gradient(135deg, oklch(0.72 0.28 15), oklch(0.6 0.28 350));
-  --gradient-neon: linear-gradient(90deg, oklch(0.75 0.25 20), oklch(0.7 0.28 340), oklch(0.7 0.24 300));
-  --shadow-glow-orange: 0 0 40px oklch(0.65 0.27 15 / 0.6), 0 0 90px oklch(0.7 0.28 340 / 0.35);
-  --shadow-glow-blue: 0 0 40px oklch(0.72 0.18 240 / 0.55);
-  --shadow-glow-pink: 0 0 40px oklch(0.7 0.28 340 / 0.55);
+  --gradient-hero: radial-gradient(1200px 600px at 20% 10%, oklch(0.7 0.24 40 / 0.22), transparent 60%),
+    radial-gradient(900px 500px at 80% 30%, oklch(0.65 0.26 25 / 0.18), transparent 60%);
+  --gradient-orange: linear-gradient(135deg, oklch(0.82 0.18 75), oklch(0.72 0.24 45) 45%, oklch(0.62 0.26 20));
+  --gradient-neon: linear-gradient(90deg, oklch(0.85 0.18 80), oklch(0.72 0.24 45) 50%, oklch(0.6 0.26 20));
+  --shadow-glow-orange: 0 0 40px oklch(0.72 0.24 45 / 0.55), 0 0 90px oklch(0.65 0.26 25 / 0.3);
   --shadow-elevated: 0 30px 80px -20px oklch(0 0 0 / 0.6);
 }
 
