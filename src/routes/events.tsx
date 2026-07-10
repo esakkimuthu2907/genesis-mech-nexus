@@ -131,7 +131,12 @@ function EventsPage() {
                 <img src={e.img} alt={e.t} className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent" />
                 <span className="absolute top-3 left-3 text-[10px] tracking-[0.3em] glass px-2 py-1 rounded">{e.c}</span>
+                {/* animated gear badge */}
+                <Cog className="absolute bottom-3 right-3 h-8 w-8 text-neon-orange/80 drop-glow-pink animate-gear-cw-med opacity-0 group-hover:opacity-100 transition-opacity" />
+                {/* scanline sweep */}
+                <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-neon-orange to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-y-44 transition-all duration-[1200ms]" />
               </div>
+
               <div className="p-5">
                 <div className="font-display text-lg tracking-wide uppercase">{e.t}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{e.d}</div>
