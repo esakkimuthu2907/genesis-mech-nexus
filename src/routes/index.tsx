@@ -48,7 +48,26 @@ const events = [
 ];
 
 function Home() {
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !sessionStorage.getItem("mech-splash-seen");
+  });
+  useEffect(() => {
+    if (!showSplash) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [showSplash]);
+
   return (
+    <>
+      {showSplash && (
+        <SplashScreen
+          onDone={() => {
+            sessionStorage.setItem("mech-splash-seen", "1");
+            setShowSplash(false);
+          }}
+        />
+      )}
     <SiteLayout>
       {/* HERO */}
       <section className="relative min-h-screen overflow-hidden">
