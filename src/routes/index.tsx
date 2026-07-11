@@ -48,15 +48,19 @@ const events = [
 ];
 
 function Home() {
-  const [showSplash, setShowSplash] = useState(() => {
-    if (typeof window === "undefined") return false;
-    return !sessionStorage.getItem("mech-splash-seen");
-  });
+  const [showSplash, setShowSplash] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!sessionStorage.getItem("mech-splash-seen")) {
+      setShowSplash(true);
+    }
+  }, []);
   useEffect(() => {
     if (!showSplash) return;
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = ""; };
   }, [showSplash]);
+
 
   return (
     <>
