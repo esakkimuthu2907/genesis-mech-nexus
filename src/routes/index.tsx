@@ -279,6 +279,7 @@ function Home() {
 
       <FooterBanner />
     </SiteLayout>
+    </>
   );
 }
 
