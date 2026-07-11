@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
   ArrowRight, Cog, ChevronDown, FileText, Users2, Presentation,
   Wrench, Cpu, Bell, Radio,
@@ -7,6 +8,7 @@ import {
 import { SiteLayout } from "@/components/site/Layout";
 import { Countdown } from "@/components/site/Countdown";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { SplashScreen } from "@/components/site/SplashScreen";
 import hero from "@/assets/hero-engine.jpg";
 import gears from "@/assets/bg-gears.jpg";
 import robot from "@/assets/bg-robot.jpg";
