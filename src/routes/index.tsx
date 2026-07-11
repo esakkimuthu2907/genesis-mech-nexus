@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import {
   ArrowRight, Cog, ChevronDown, FileText, Users2, Presentation,
   Wrench, Cpu, Bell, Radio,
@@ -7,6 +8,7 @@ import {
 import { SiteLayout } from "@/components/site/Layout";
 import { Countdown } from "@/components/site/Countdown";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { SplashScreen } from "@/components/site/SplashScreen";
 import hero from "@/assets/hero-engine.jpg";
 import gears from "@/assets/bg-gears.jpg";
 import robot from "@/assets/bg-robot.jpg";
@@ -46,7 +48,26 @@ const events = [
 ];
 
 function Home() {
+  const [showSplash, setShowSplash] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !sessionStorage.getItem("mech-splash-seen");
+  });
+  useEffect(() => {
+    if (!showSplash) return;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = ""; };
+  }, [showSplash]);
+
   return (
+    <>
+      {showSplash && (
+        <SplashScreen
+          onDone={() => {
+            sessionStorage.setItem("mech-splash-seen", "1");
+            setShowSplash(false);
+          }}
+        />
+      )}
     <SiteLayout>
       {/* HERO */}
       <section className="relative min-h-screen overflow-hidden">
@@ -258,6 +279,7 @@ function Home() {
 
       <FooterBanner />
     </SiteLayout>
+    </>
   );
 }
 
