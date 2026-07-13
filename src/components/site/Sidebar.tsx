@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   Home, Calendar, Trophy, Users, Image as ImageIcon, Award,
   Phone, Info, ClipboardList, Menu, X, Cog, Download,
-  Facebook, Instagram, Linkedin, Youtube, UserSquare2,
+  Facebook, Instagram, Linkedin, Youtube, UserSquare2, Lock,
 } from "lucide-react";
 import { useState } from "react";
 import logo from "@/assets/logo.png";
@@ -79,7 +79,16 @@ export function SiteSidebar() {
             })}
           </nav>
 
-          <div className="px-4 py-4 border-t border-primary/20 space-y-4">
+          <div className="px-4 py-4 border-t border-primary/20 space-y-3">
+            <Link
+              to="/auth"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold tracking-widest text-white shadow-md hover:shadow-lg transition-all"
+              style={{ background: "var(--gradient-orange)" }}
+            >
+              <Lock className="h-4 w-4" />
+              <span>ADMIN LOGIN</span>
+            </Link>
             <a
               href="#"
               onClick={(e) => e.preventDefault()}
