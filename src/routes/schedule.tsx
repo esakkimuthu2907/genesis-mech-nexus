@@ -2,78 +2,61 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/schedule")({
   head: () => ({
     meta: [
       { title: "Schedule — Mech Symposium 2026" },
       { name: "description", content: "Full three-day schedule for Mech Symposium 2026." },
-      { property: "og:title", content: "Event Schedule — Mech Symposium 2026" },
-      { property: "og:description", content: "Timeline of the symposium." },
     ],
   }),
   component: SchedulePage,
 });
 
-const days = {
-  "29 AUG": [
-    { t: "09:00 AM", n: "Inauguration Ceremony" },
-    { t: "10:30 AM", n: "Expert Talk" },
-    { t: "12:00 PM", n: "Technical Events" },
-    { t: "02:00 PM", n: "Lunch Break" },
-    { t: "03:00 PM", n: "Workshops" },
-    { t: "05:00 PM", n: "Project Expo" },
-    { t: "06:30 PM", n: "Valedictory Ceremony" },
-  ],
-  "30 AUG": [
-    { t: "09:00 AM", n: "Paper Presentation" },
-    { t: "11:00 AM", n: "Robotics Challenge" },
-    { t: "01:00 PM", n: "Lunch Break" },
-    { t: "02:00 PM", n: "CAD Competition" },
-    { t: "04:00 PM", n: "Hackathon Kickoff" },
-    { t: "07:00 PM", n: "Cultural Evening" },
-  ],
-  "31 AUG": [
-    { t: "09:00 AM", n: "Hackathon Finals" },
-    { t: "11:00 AM", n: "Tech Quiz" },
-    { t: "01:00 PM", n: "Lunch Break" },
-    { t: "02:00 PM", n: "Poster Presentation" },
-    { t: "04:00 PM", n: "Prize Distribution" },
-    { t: "06:00 PM", n: "Closing Ceremony" },
-  ],
-} as const;
-const tabs = Object.keys(days) as (keyof typeof days)[];
+type Item = { id: string; day_label: string; time_label: string | null; title: string; venue: string | null };
 
 function SchedulePage() {
-  const [day, setDay] = useState<keyof typeof days>(tabs[0]);
+  const [rows, setRows] = useState<Item[]>([]);
+  useEffect(() => {
+    supabase.from("schedule_items").select("*").order("sort_order", { ascending: true }).then(({ data }) => setRows((data as Item[]) ?? []));
+  }, []);
+
+  const days = useMemo(() => Array.from(new Set(rows.map((r) => r.day_label))), [rows]);
+  const [day, setDay] = useState<string>("");
+  useEffect(() => { if (!day && days.length) setDay(days[0]); }, [days, day]);
+
+  const list = rows.filter((r) => r.day_label === day);
+
   return (
     <SiteLayout>
       <PageHeader eyebrow="HOME / SCHEDULE" title="SCHEDULE" subtitle="TIMELINE" />
       <section className="max-w-3xl mx-auto px-6 pb-16">
-        <div className="flex justify-center gap-2 mb-10">
-          {tabs.map((t) => (
-            <button
-              key={t}
-              onClick={() => setDay(t)}
-              className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] transition-all ${
-                day === t ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10 text-muted-foreground"
-              }`}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {days.map((t) => (
+            <button key={t} onClick={() => setDay(t)}
+              className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] transition-all ${day === t ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10 text-muted-foreground"}`}
               style={day === t ? { background: "var(--gradient-orange)" } : undefined}
-            >
-              {t}
-            </button>
+            >{t}</button>
           ))}
         </div>
-        <div className="glass neon-border rounded-2xl p-6 md:p-8 space-y-4">
-          {days[day].map((it) => (
-            <div key={it.n} className="flex items-center gap-4 border-b border-primary/10 pb-4 last:border-0 last:pb-0">
-              <div className="text-sm tabular-nums text-neon-orange font-bold tracking-wider min-w-[90px]">{it.t}</div>
-              <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] shrink-0" />
-              <div className="font-display tracking-wide uppercase text-sm">{it.n}</div>
-            </div>
-          ))}
-        </div>
+        {list.length === 0 ? (
+          <div className="text-center text-muted-foreground text-sm py-16">No sessions yet.</div>
+        ) : (
+          <div className="glass neon-border rounded-2xl p-6 md:p-8 space-y-4">
+            {list.map((it) => (
+              <div key={it.id} className="flex items-center gap-4 border-b border-primary/10 pb-4 last:border-0 last:pb-0">
+                <div className="text-sm tabular-nums text-neon-orange font-bold tracking-wider min-w-[90px]">{it.time_label}</div>
+                <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_10px_var(--primary)] shrink-0" />
+                <div className="flex-1">
+                  <div className="font-display tracking-wide uppercase text-sm">{it.title}</div>
+                  {it.venue && <div className="text-[11px] text-muted-foreground">{it.venue}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
       <FooterBanner />
     </SiteLayout>
