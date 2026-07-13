@@ -2,11 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
-import { useState } from "react";
-import gears from "@/assets/bg-gears.jpg";
-import robot from "@/assets/bg-robot.jpg";
-import turbine from "@/assets/bg-turbine.jpg";
-import hero from "@/assets/hero-engine.jpg";
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { resolveImage } from "@/lib/image-resolver";
 import { X } from "lucide-react";
 
 export const Route = createFileRoute("/gallery")({
@@ -14,24 +12,26 @@ export const Route = createFileRoute("/gallery")({
     meta: [
       { title: "Gallery — Mech Symposium 2026" },
       { name: "description", content: "Moments of innovation — photos from Mech Symposium." },
-      { property: "og:title", content: "Gallery — Mech Symposium 2026" },
-      { property: "og:description", content: "A visual journey through past editions." },
     ],
   }),
   component: GalleryPage,
 });
 
-const cats = ["HIGHLIGHTS", "EVENTS", "WORKSHOPS", "CAMPUS"] as const;
-const items = [
-  { c: "HIGHLIGHTS", img: turbine }, { c: "EVENTS", img: robot }, { c: "WORKSHOPS", img: gears },
-  { c: "HIGHLIGHTS", img: hero }, { c: "CAMPUS", img: turbine }, { c: "EVENTS", img: robot },
-  { c: "WORKSHOPS", img: gears }, { c: "CAMPUS", img: hero }, { c: "HIGHLIGHTS", img: turbine },
-];
+type Item = { id: string; title: string | null; image_url: string | null; caption: string | null };
 
 function GalleryPage() {
-  const [cat, setCat] = useState<(typeof cats)[number]>("HIGHLIGHTS");
+  const [rows, setRows] = useState<Item[]>([]);
+  useEffect(() => {
+    supabase.from("gallery_items").select("*").order("sort_order", { ascending: true }).then(({ data }) => setRows((data as Item[]) ?? []));
+  }, []);
+
+  const cats = useMemo(() => {
+    const c = Array.from(new Set(rows.map((r) => (r.caption ?? "").trim()).filter(Boolean)));
+    return ["ALL", ...c];
+  }, [rows]);
+  const [cat, setCat] = useState<string>("ALL");
   const [lightbox, setLightbox] = useState<string | null>(null);
-  const filtered = items.filter((i) => i.c === cat);
+  const list = cat === "ALL" ? rows : rows.filter((r) => (r.caption ?? "").trim() === cat);
 
   return (
     <SiteLayout>
@@ -39,35 +39,32 @@ function GalleryPage() {
       <section className="max-w-6xl mx-auto px-6 pb-16">
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           {cats.map((c) => (
-            <button
-              key={c}
-              onClick={() => setCat(c)}
-              className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] transition-all ${
-                cat === c ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10 text-muted-foreground"
-              }`}
+            <button key={c} onClick={() => setCat(c)}
+              className={`px-5 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] transition-all ${cat === c ? "text-primary-foreground glow-orange" : "glass hover:bg-white/10 text-muted-foreground"}`}
               style={cat === c ? { background: "var(--gradient-orange)" } : undefined}
-            >
-              {c}
-            </button>
+            >{c}</button>
           ))}
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((it, i) => (
-            <button
-              key={i}
-              onClick={() => setLightbox(it.img)}
-              className="group relative overflow-hidden rounded-xl glass neon-border"
-            >
-              <img src={it.img} alt="" className="h-56 w-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            </button>
-          ))}
-        </div>
-        <div className="mt-12 text-center">
-          <button className="rounded-full px-8 py-3 text-xs font-bold tracking-[0.3em] text-primary-foreground glow-orange" style={{ background: "var(--gradient-orange)" }}>
-            VIEW ALL PHOTOS
-          </button>
-        </div>
+        {list.length === 0 ? (
+          <div className="text-center text-muted-foreground text-sm py-16">No photos yet.</div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {list.map((it) => {
+              const src = resolveImage(it.image_url);
+              return (
+                <button key={it.id} onClick={() => setLightbox(src)} className="group relative overflow-hidden rounded-xl glass neon-border">
+                  <img src={src} alt={it.title ?? ""} className="h-56 w-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {it.title && (
+                    <div className="absolute bottom-2 left-3 right-3 text-left text-xs tracking-widest font-display opacity-0 group-hover:opacity-100 transition-opacity">
+                      {it.title}
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </section>
 
       {lightbox && (
