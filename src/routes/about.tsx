@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { ArrowRight } from "lucide-react";
 import robot from "@/assets/bg-robot.jpg";
 
@@ -21,7 +22,8 @@ function About() {
   return (
     <SiteLayout>
       <PageHeader eyebrow="HOME / ABOUT" title="ABOUT US" />
-      <section className="max-w-5xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-10 items-center">
+      <section className="relative max-w-5xl mx-auto px-6 pb-16 pt-10 grid md:grid-cols-2 gap-10 items-center">
+        <MediaBackdrop variant="image" />
         <img src={robot} alt="Robot" className="rounded-2xl border border-primary/40 glow-pink" loading="lazy" />
         <div className="space-y-4 text-muted-foreground">
           <p>The Department of Mechanical Engineering is dedicated to nurturing innovative minds and future leaders. Our symposium provides a platform for students, researchers, and professionals to showcase ideas, exchange knowledge, and explore the latest advancements in mechanical engineering.</p>

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { AnimatedPiston } from "@/components/site/AnimatedPiston";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
@@ -43,8 +44,9 @@ function EventsPage() {
     <SiteLayout>
       <PageHeader eyebrow="HOME / EVENTS" title="EVENTS" subtitle="EXPLORE. COMPETE. EXCEL." />
 
-      <section className="max-w-6xl mx-auto px-6 pb-14">
-        <div className="grid md:grid-cols-[320px_1fr] gap-8 items-center glass neon-border rounded-2xl p-6 md:p-10 overflow-hidden relative">
+      <section className="relative max-w-6xl mx-auto px-6 pb-14">
+        <div className="relative grid md:grid-cols-[320px_1fr] gap-8 items-center glass neon-border rounded-2xl p-6 md:p-10 overflow-hidden">
+          <MediaBackdrop variant="dual" />
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="relative flex justify-center">
             <AnimatedPiston className="h-[280px] w-auto drop-glow-pink" />
             <motion.div className="absolute inset-0 pointer-events-none" animate={{ rotate: 360 }} transition={{ duration: 24, repeat: Infinity, ease: "linear" }}>
