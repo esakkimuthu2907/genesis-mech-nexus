@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { AnimatedPiston } from "@/components/site/AnimatedPiston";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
