@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/Layout";
 import { PageHeader } from "@/components/site/PageHeader";
 import { FooterBanner } from "@/components/site/FooterBanner";
+import { MediaBackdrop } from "@/components/site/MediaBackdrop";
 import { ArrowRight } from "lucide-react";
 import robot from "@/assets/bg-robot.jpg";
 
